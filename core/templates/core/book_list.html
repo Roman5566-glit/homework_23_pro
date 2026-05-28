@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Оптимізація та Книги</title>
+</head>
+<body>
+    <h1>Порівняння швидкодії запитів до Бази Даних</h1>
+    <table border="1" cellpadding="10">
+        <tr style="background-color: #f2f2f2;">
+            <th>Тип запиту</th>
+            <th>Час виконання</th>
+        </tr>
+        <tr>
+            <td>Без оптимізації (Цикл N+1)</td>
+            <td style="color: red; font-weight: bold;">{{ unoptimized_time }} сек</td>
+        </tr>
+        <tr>
+            <td>З оптимізацією (select_related / prefetch_related)</td>
+            <td style="color: green; font-weight: bold;">{{ optimized_time }} сек</td>
+        </tr>
+    </table>
+
+    <h2>Список книг (Відображення даних):</h2>
+    <ul>
+        {% for book in optimized_books %}
+            <li>
+                <strong>{{ book.title }}</strong> — Автор: {{ book.author.name }} 
+                (Відгуків: {{ book.reviews.all|length }})
+            </li>
+        {% empty %}
+            <li>База даних порожня. Запустіть імпорт через Celery.</li>
+        {% endfor %}
+    </ul>
+    <hr>
+    <a href="{% url 'statistics' %}">Дивитися агрегації та статистику</a> | 
+    <a href="{% url 'celery-import' %}">Фоновий імпорт файлу (Celery)</a>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Статус завдання Celery</title>
+    <meta http-equiv="refresh" content="3">
+</head>
+<body>
+    <h2>Моніторинг стану фонового процесу</h2>
+    <p>ID завдання: <code>{{ task_id }}</code></p>
+    <p>Поточний статус: <strong>{{ status }}</strong></p>
+    <p>Результат виконання: <span style="color: blue;">{{ result }}</span></p>
+    <hr>
+    <a href="{% url 'book-list' %}">Повернутися до списку книг</a>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Вітаємо</title>
+</head>
+<body>
+    <h1>Привіт, {{ name }}!</h1>
+    <p>Згідно з даними вашої сесії, вам <strong>{{ age }}</strong> років.</p>
+    <p><small style="color: green;">* Кукіси автоматично продовжуються при кожному оновленні сторінки.</small></p>
+    <hr>
+    <a href="{% url 'book-list' %}">Перейти до списку книг та оптимізації</a> | 
+    <a href="{% url 'logout-action' %}"><button>Вийти (Очистити все)</button></a>
+</body>
+</html>

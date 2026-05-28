@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Агрегації та Анотації</title>
+</head>
+<body>
+    <h1>Глибоке занурення в ORM: Статистика</h1>
+
+    <h2>Рейтинг авторів (Анотація середньої оцінки)</h2>
+    <table border="1" cellpadding="5">
+        <tr style="background-color: #ddd;">
+            <th>Автор</th>
+            <th>Середня оцінка відгуків</th>
+        </tr>
+        {% for author in authors_stat %}
+        <tr>
+            <td>{{ author.name }}</td>
+            <td>{{ author.avg_rating|default:"Немає оцінок" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Популярність книг (Сортування за кількістю відгуків)</h2>
+    <table border="1" cellpadding="5">
+        <tr style="background-color: #ddd;">
+            <th>Назва книги</th>
+            <th>Кількість відгуків</th>
+            <th>Середній бал</th>
+        </tr>
+        {% for book in books_stat %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.reviews_count }}</td>
+            <td>{{ book.avg_score|default:"0" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="{% url 'raw-sql' %}">Перейти до виконання Raw SQL запитів</a>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Вхід до системи</title>
+</head>
+<body>
+    <h2>Авторизація сесії та cookies</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <label>Ваше ім'я (Cookies):</label><br>
+        <input type="text" name="name" required><br><br>
+        
+        <label>Ваш вік (Сесія у БД):</label><br>
+        <input type="number" name="age" required><br><br>
+        
+        <button type="submit">Увійти</button>
+    </form>
+</body>
+</html>

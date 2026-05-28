@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Імпорт через Celery</title>
+</head>
+<body>
+    <h2>Асинхронне завантаження книг через Celery + Redis</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label>Виберіть CSV файл:</label><br>
+        <input type="file" name="csv_file" accept=".csv" required><br><br>
+
+        <label>Email для отримання сповіщення:</label><br>
+        <input type="email" name="email" value="developer@kpi.ua" required><br><br>
+
+        <button type="submit">Запустити задачу в фоні</button>
+    </form>
+</body>
+</html>
